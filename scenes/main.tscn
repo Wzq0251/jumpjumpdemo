@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://djpewuewn86kf"]
+
+[ext_resource type="PackedScene" uid="uid://dccyy7rco0ul7" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://bsibflpau0dhq" path="res://scripts/main.gd" id="1_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://cspbndw7onwpt" path="res://assets/platform_ground.svg" id="2_ground"]
+[ext_resource type="Texture2D" uid="uid://d3bogwh52wttt" path="res://assets/platform_float.svg" id="3_float"]
+[ext_resource type="Script" uid="uid://dp8m1u68yluh5" path="res://scenes/hud.gd" id="5_tefeu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(1280, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_float"]
+size = Vector2(220, 24)
+
+[node name="Main" type="Node2D" unique_id=680644403]
+script = ExtResource("1_tbgi4")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=724412307]
+position = Vector2(640, 684)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1457381520]
+texture = ExtResource("2_ground")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=312317430]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Platform1" type="StaticBody2D" parent="." unique_id=438990665]
+position = Vector2(300, 520)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform1" unique_id=948645506]
+texture = ExtResource("3_float")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1" unique_id=77397354]
+shape = SubResource("RectangleShape2D_float")
+
+[node name="Platform2" type="StaticBody2D" parent="." unique_id=153763847]
+position = Vector2(760, 380)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform2" unique_id=503356543]
+texture = ExtResource("3_float")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=2018454628]
+shape = SubResource("RectangleShape2D_float")
+
+[node name="Platform3" type="StaticBody2D" parent="." unique_id=212181944]
+position = Vector2(1080, 540)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform3" unique_id=1735211817]
+texture = ExtResource("3_float")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3" unique_id=228899480]
+shape = SubResource("RectangleShape2D_float")
+
+[node name="Player" parent="." unique_id=279675871 instance=ExtResource("1_player")]
+position = Vector2(160, 600)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=736709834]
+script = ExtResource("5_tefeu")
+
+[node name="Hint" type="Label" parent="HUD" unique_id=453795753]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 460.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 22
+text = "A / D  Move      W  Jump"
+
+[node name="StateLabel" type="Label" parent="HUD" unique_id=1456405037]
+offset_left = 882.0
+offset_top = 15.0
+offset_right = 1249.0
+offset_bottom = 49.0

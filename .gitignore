@@ -1,0 +1,14 @@
+# Godot 4 editor cache and imported resources (regenerated automatically)
+.godot/
+
+# Exported game builds
+/build/
+/export/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editor / IDE settings
+.vscode/
+.idea/

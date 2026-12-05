@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dccyy7rco0ul7"]
+
+[ext_resource type="Script" uid="uid://dy2q3umkoxovf" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://dt10b8q1c0a0d" path="res://assets/player.svg" id="2_player_tex"]
+[ext_resource type="Script" uid="uid://bpbey4604xoki" path="res://scripts/state_machine.gd" id="3_state_machine"]
+[ext_resource type="Script" uid="uid://cx6msbqnh84ir" path="res://scripts/states/player_idle.gd" id="4_idle"]
+[ext_resource type="Script" uid="uid://ddpymd6i31c24" path="res://scripts/states/player_run.gd" id="5_run"]
+[ext_resource type="Script" uid="uid://cn47aliuhekpv" path="res://scripts/states/player_jump.gd" id="6_jump"]
+[ext_resource type="Script" uid="uid://djw5sbjr2w8tx" path="res://scripts/states/player_fall.gd" id="7_fall"]
+[ext_resource type="Script" uid="uid://bqxsq870gbeu0" path="res://scripts/states/player_doublejump.gd" id="8_smehm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 18.0
+height = 60.0
+
+[node name="Player" type="CharacterBody2D" unique_id=566141660]
+script = ExtResource("1_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1501695299]
+texture = ExtResource("2_player_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=367318679]
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="StateMachine" type="Node" parent="." unique_id=2037384220 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_state_machine")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1392649549]
+script = ExtResource("4_idle")
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=2064588977]
+script = ExtResource("5_run")
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=564215345]
+script = ExtResource("6_jump")
+
+[node name="Fall" type="Node" parent="StateMachine" unique_id=1918326608]
+script = ExtResource("7_fall")
+
+[node name="Doublejump" type="Node" parent="StateMachine" unique_id=682546841]
+script = ExtResource("8_smehm")

@@ -2,6 +2,7 @@ class_name PlayerDoublejump
 extends State
 
 func enter() -> void:
+	player.last_jump_time = -1_000_000
 	player.coyote_time = 0
 	player.jumps_used += 1
 	player.velocity.y = player.jump_velocity

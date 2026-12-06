@@ -12,6 +12,10 @@ var jumps_used:int = 0
 @export var coyote_duration: float = 0.15
 ## 剩余窗口时长；> 0 表示窗口开启，<= 0 表示已关闭
 var coyote_time: float = 0.0
+## 跳跃缓冲时间
+@export var jump_buffer_duration: float = 0.1
+## 记录上一次按下jump跳跃键的时间戳,负数为当前无跳跃事件待响应
+var last_jump_time:int = -1_000_000
 @export var move_speed := 300.0       # 水平移动速度（像素/秒）
 @export var jump_velocity := -600.0   # 起跳初速度（负数向上）
 
@@ -24,6 +28,9 @@ func _ready() -> void:
 	state_machine.start()
 
 func _physics_process(delta: float) -> void:
+	# 记录上一次跳跃按下的时间
+	if wants_jump():
+		last_jump_time = Time.get_ticks_msec()
 	# 0. 维护土狼窗口：站在地上时顶满，腾空后开始倒计时
 	if is_on_floor():
 		coyote_time = coyote_duration
@@ -56,8 +63,13 @@ func _respawn() -> void:
 	global_position = RESPAWN_POINT
 	velocity = Vector2.ZERO
 	coyote_time = 0.0
+	last_jump_time = -1_000_000
 	state_machine.change_to(state_machine.get_node("Idle"))
 
 ## 判断当前状态下是否能起跳，若使用的次数小于最大跳跃次数则可以跳起
 func _can_jump() -> bool:
 	return jumps_used < max_jump
+
+## 判断是否可以起跳
+func _has_buffered_jump() -> bool:
+	return Time.get_ticks_msec() - last_jump_time <= int(jump_buffer_duration * 1000.0)

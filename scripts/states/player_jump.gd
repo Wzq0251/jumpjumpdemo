@@ -5,6 +5,7 @@ extends State
 ## 空中允许左右修正方向；当竖直速度转为向下（vy >= 0）时交给 Fall。
 
 func enter() -> void:
+	player.last_jump_time = -1_000_000
 	player.coyote_time = 0
 	player.jumps_used += 1 
 	player.velocity.y = player.jump_velocity
@@ -19,7 +20,7 @@ func physics_update(_delta: float) -> void:
 	if axis != 0.0:
 		player.velocity.x = axis * player.move_speed
 		player.face_direction(axis)
-	if player.wants_jump() and player._can_jump():
+	if player._has_buffered_jump() and player._can_jump():
 		machine.change_to(machine.get_node("Doublejump"))
 		return
 	if player.velocity.y >= 0.0:

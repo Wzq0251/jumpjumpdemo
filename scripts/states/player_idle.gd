@@ -14,7 +14,7 @@ func physics_update(_delta: float) -> void:
 	if not player.is_on_floor():
 		machine.change_to(machine.get_node("Fall"))
 		return
-	if player.wants_jump():
+	if player._has_buffered_jump():
 		machine.change_to(machine.get_node("Jump"))
 	elif player.get_move_axis() != 0.0:
 		machine.change_to(machine.get_node("Run"))
